@@ -72,11 +72,11 @@ body.on:not(.no3d) .in{position:fixed;top:0;left:0;width:100%}
 .row{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
 .row .txt{min-height:48px;display:inline-flex;align-items:center;font-weight:600;text-underline-offset:5px}
 .pk{display:flex;flex-wrap:wrap;gap:8px}.pk button{min-height:48px;padding:0 16px;border:0;border-radius:6px;font:800 19px/1 var(--h);color:#ffffff;cursor:pointer;background:#1152b6;transition:transform .15s}.pk button:hover{transform:translateY(-3px)}.pk [data-o="1"]{background:#f46b0b;color:#06205f}.pk [data-o="0"]{background:#052370}.pk button{box-shadow:0 0 0 2px #ffffffb0}.pk button:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
-.last{color:var(--ink)}#amal,#tomaktabi{color:var(--ink)}.night #amal,.night #tomaktabi{color:var(--ivory)}
+.last{color:var(--ink)}#amal,#ielts,#tomaktabi{color:var(--ink)}.night #amal,.night #ielts,.night #tomaktabi{color:var(--ivory)}
 ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:8px}
 ol li{counter-increment:n;display:flex;gap:12px;align-items:center;font-weight:500}
 ol li::before{content:counter(n);flex:none;width:34px;height:34px;display:grid;place-items:center;background:var(--red);color:var(--ivory);font:800 20px/1 var(--h);border-radius:50%}
-#tomaktabi .btn{background:#052370;color:#fff}.night #tomaktabi .btn{background:var(--saf);color:var(--ink)}
+#ielts .btn,#tomaktabi .btn{background:#052370;color:#fff}.night #ielts .btn,.night #tomaktabi .btn{background:var(--saf);color:var(--ink)}
 .last .btn{background:var(--red);color:var(--ivory)}
 @media(max-width:899px) and (max-height:719px){.in{padding-top:72px;gap:10px}.s h1{font-size:42px}.s h2{font-size:36px}.s p{font-size:16px;line-height:1.42}.s .txt{display:none}ol{gap:5px}ol li::before{width:28px;height:28px;font-size:17px}}
 @media(min-width:900px) and (min-aspect-ratio:11/10){
@@ -154,6 +154,11 @@ main .in h1,main .in h2,main .in p{max-width:calc(100% - 0px)}
  <p data-i="x1">Курси англисӣ аз хона. Агар дар ноҳияи дурдаст зиндагӣ кунед, маркази омӯзишӣ акнун дар хонаи шумост.</p>
  <div class="pk"><button type="button" data-o="2" data-i="xb">Бейсик</button><button type="button" data-o="1" data-i="xs">Стандарт</button><button type="button" data-o="0" data-i="xp">Премиум</button></div>
  <button class="btn" type="button" data-o="t" data-i="xt">8 бартариро бинед</button>
+</div></section>
+<section class="s" id="ielts"><div class="in">
+ <h2>IELTS</h2>
+ <p data-i="i1">Тайёрӣ ба имтиҳони IELTS дар марказ: Listening, Reading, Writing ва Speaking. Як пакет: Стандарт.</p>
+ <button class="btn" type="button" data-pick="4" data-i="zc4">Интихоби IELTS</button>
 </div></section>
 <section class="s" id="tomaktabi"><div class="in">
  <h2 data-i="h3">Омодагӣ ба мактаб</h2>
@@ -407,6 +412,7 @@ const RU={v1:'Курсы',v2:'Онлайн',v3:'Адреса и телефоны
 h1:'Четыре языка',p1:'Английский, русский, немецкий и китайский для взрослых и детей. В центре есть и курс IELTS.',
 h2:'Учим на практике',p2:'По методу REAL METHOD делаем упор на практику и разговор. Ученики проверяют силы в соревнованиях по английскому и китайскому.',
 x1:'Курс английского из дома. Если живёте в отдалённом районе, учебный центр теперь у вас дома.',xb:'Бейсик',xs:'Стандарт',xp:'Премиум',xt:'Посмотреть 8 преимуществ',
+i1:'Подготовка к экзамену IELTS в центре: Listening, Reading, Writing и Speaking. Один пакет: Стандарт.',
 h3:'Подготовка к школе',p3:'Чтение, письмо и логика в игровой форме. Развиваем внимание, память и творческое мышление. 5 дней в неделю, каждое занятие 2 часа.',
 h4:'Как записаться',s1:'Выберите курс и группу',s2:'Напишите в WhatsApp или Direct',s3:'Приходите в один из двух филиалов',make:'Выбрать курс',
 k1:'1. Выберите курс',k2:'2. Выберите группу',f1:'выпускников',f2:'преподавателей',f3:'направлений',
@@ -533,7 +539,7 @@ function sheet(side,pos,nor){const g=new T.BufferGeometry(),uv=[],ix=[];for(let 
 function bend(m,A){const p=m.geometry.attributes.position,n=m.geometry.attributes.normal;let x=0,y=0;for(let i=0;i<=N;i++){const a=A-1.05*sin(A)*(i/N)**.8,z=i*2;p.setXYZ(z,x,y,-D/2);p.setXYZ(z+1,x,y,D/2);n.setXYZ(z,-sin(a),cos(a),0);n.setXYZ(z+1,-sin(a),cos(a),0);x+=cos(a)*W/N;y+=sin(a)*W/N}p.needsUpdate=n.needsUpdate=true}
 /* page(i,side): рӯи варақ бо саҳнаи i */
 /* тартиби саҳнаҳо → рақами файлҳо */
-const ID=[0,1,2,6,3,4],LAST=ID.length-1;
+const ID=[0,1,2,6,7,3,4],LAST=ID.length-1;
 const pages=ID.map(()=>[]);
 const cloth=canvas(256,256,(g,w,h)=>{g.fillStyle='#ea881e';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){g.fillStyle=(x+y)%4?`rgba(120,50,0,${random()*.1})`:`rgba(255,220,150,${random()*.16})`;g.fillRect(x,y,2,2)}});cloth.wrapS=cloth.wrapT=T.RepeatWrapping;
 const edge=canvas(128,128,(g)=>{g.fillStyle='#fff4de';g.fillRect(0,0,128,128);for(let i=0;i<128;i+=3){g.fillStyle=`rgba(170,130,80,${.1+random()*.22})`;g.fillRect(0,i,128,1)}});
@@ -553,7 +559,7 @@ cover.material.uniforms.map.value.premultiplyAlpha=false;cover.rotation.set(PI/2
 const leaves=ID.slice(1).map((_,i)=>i).map(i=>{const a=sheet(1),b=sheet(-1,a.geometry.attributes.position,a.geometry.attributes.normal),g=new T.Group();g.add(a,b);bend(a,0);g.userData={a,b,A:-1};pages[i].push(a);pages[i+1].push(b);book.add(g);return g});
 
 /* ---- саҳнаҳо ---- */
-const BGs=['#052370','#1152b6','#aad0ef','#0a3a94','#8ec3ee','#f8cc0b'],sc=ID.map(()=>({on:0,rise:0,g:null,mesh:null,floor:white,nfloor:white,non:0}));
+const BGs=['#052370','#1152b6','#aad0ef','#0a3a94','#f46b0b','#8ec3ee','#f8cc0b'],sc=ID.map(()=>({on:0,rise:0,g:null,mesh:null,floor:white,nfloor:white,non:0}));
 async function loadPrint(i){const t=await tex(`q${ID[i]}.webp`);for(const p of pages[i])p.material.uniforms.a.value=t}
 async function load(i){const [js,m,bt,f]=await Promise.all([bytes(`g${ID[i]}.json`).then(b=>b.text()).then(JSON.parse),tex(`s${ID[i]}.webp`,1),tex(`p${ID[i]}.webp`),tex(`f${ID[i]}.webp`)]);
  const bin=atob(js.z),z=new Uint8Array(bin.length);for(let k=0;k<z.length;k++)z[k]=bin.charCodeAt(k);const r=await inflate(z),n=js.n;let o=0;
@@ -592,10 +598,10 @@ const st0=new T.BufferGeometry(),sa=new Float32Array(170*3),sb=new Float32Array(
 const stars=new T.Points(st0,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:0},nk:NK,px:{value:1}},vertexShader:`attribute float s;uniform float t,nk,px;varying float o;void main(){o=nk*(.35+.65*fract(s*7.3))*(.6+.4*sin(t*(1.+s*2.)+s*40.));vec4 m=viewMatrix*vec4(position,1.);gl_PointSize=px*(4.+9.*pow(s,4.));gl_Position=projectionMatrix*m;}`,fragmentShader:`varying float o;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(1.,.96,.86,o*pow(max(1.-r,0.),1.6));}`}));stars.frustumCulled=false;stars.renderOrder=-1;S.add(stars);
 const NC=90,cg=new T.InstancedBufferGeometry();cg.setAttribute('position',new T.Float32BufferAttribute([-.045,-.03,0,.045,-.03,0,.045,.03,0,-.045,.03,0],3));cg.setIndex([0,1,2,0,2,3]);const cv=new Float32Array(NC*4),cc=new Float32Array(NC*3),PAL=['#fb7121','#efab1c','#186dba','#3c77e0','#ffffff','#f59f9f'].map(c=>new T.Color(c));for(let i=0;i<NC;i++){const a=random()*6.3,q=.4+random()*1.5;cv.set([cos(a)*q,3.2+random()*2.6,sin(a)*q*.8,random()],i*4);PAL[i%6].toArray(cc,i*3)}cg.setAttribute('v',new T.InstancedBufferAttribute(cv,4));cg.setAttribute('c',new T.InstancedBufferAttribute(cc,3));cg.instanceCount=NC;
 const conf=new T.Mesh(cg,new T.ShaderMaterial({side:T.DoubleSide,uniforms:{x:{value:9},o:{value:new T.Vector3()}},vertexShader:`attribute vec4 v;attribute vec3 c;uniform float x;uniform vec3 o;varying vec3 k;void main(){float a=x*(5.+v.w*9.),b=v.w*20.+x*4.;vec3 p=position;p=vec3(p.x*cos(b)-p.y*sin(b),p.x*sin(b)+p.y*cos(b),0.);p=vec3(p.x,p.y*cos(a),p.y*sin(a));vec3 q=o+v.xyz*vec3(x*1.5,1.,x*1.5)*vec3(1.,(1.-exp(-x*2.2))/2.2*1.25,1.);q.y-=x*x*.55;q.x+=sin(x*3.+v.w*9.)*.12;q.y=max(q.y,.3);k=c*(.72+.28*cos(a));gl_Position=projectionMatrix*viewMatrix*vec4(q+p*(1.-smoothstep(3.2,4.,x)),1.);}`,fragmentShader:`varying vec3 k;void main(){gl_FragColor=vec4(k,1.);}`}));conf.frustumCulled=false;conf.visible=false;S.add(conf);let ct=99;const burst=(x,y,z)=>{conf.material.uniforms.o.value.set(x,y,z);ct=0};
-const BGN=['#061233','#0a1f55','#0d2a5c','#07174a','#0c2c52','#0b1c50'].map(c=>new T.Color(c)),bgn=new T.Color();
-const BG=BGs.map(c=>new T.Color(c)),MID=[0,0,0,0,'#e6dd9a'].map(c=>c&&new T.Color(c)),FG=['#ffffff','#ffffff','#06205f','#ffffff','#06205f','#06205f'],SP=['#ffe9a0','#ffe9a0','#ffffff','#cfe6ff','#ffffff','#ffffff'].map(c=>new T.Color(c));
+const BGN=['#061233','#0a1f55','#0d2a5c','#07174a','#0b1a4a','#0c2c52','#0b1c50'].map(c=>new T.Color(c)),bgn=new T.Color();
+const BG=BGs.map(c=>new T.Color(c)),MID=[0,0,0,'#7fa9dc','#f8c98a','#e6dd9a'].map(c=>c&&new T.Color(c)),FG=['#ffffff','#ffffff','#06205f','#ffffff','#06205f','#06205f','#06205f'],SP=['#ffe9a0','#ffe9a0','#ffffff','#cfe6ff','#fff3c0','#ffffff','#ffffff'].map(c=>new T.Color(c));
 const V=[[-.12,.37,1,.92],[.16,.42,1.02,.95],[-.16,.4,1,.95],[.08,.42,1.04,.98],[.12,.42,1,.9],[.2,.42,1,.88],[-.1,.36,1.03,1.02]];
-const CY=[.735,.665,.69,.7,.68,.74];
+const CY=[.735,.665,.69,.7,.69,.68,.74];
 const secs=[...document.querySelectorAll('.s')],ins=secs.map(s=>s.firstElementChild),end=document.getElementById('kurs'),root=document.documentElement,meta=document.querySelector('meta[name=theme-color]');
 let w,h,wide,tops,vh,dist,P=0,yaw=0,ty=0,ih=0,cyy=-1,dpr=min(devicePixelRatio||1,coarse?1.75:2),tier=0,fr=0,paint='';const d0=dpr;
 function size(){w=stage.clientWidth;h=stage.clientHeight;wide=innerWidth>=900&&innerWidth/innerHeight>=1.1;R.setPixelRatio(dpr);R.setSize(w,h,false);cam.aspect=w/h;dust.material.uniforms.px.value=dpr*(h/900);stars.material.uniforms.px.value=dpr;
@@ -649,21 +655,23 @@ function draw(dt){
  cam.position.set(v3.x+sin(Az)*cos(El)*Di,v3.y+sin(El)*Di,v3.z+cos(Az)*cos(El)*Di);cam.lookAt(v3);beam.rotation.y=Az;const cy0=ih<720?.78:innerWidth<600?mix(CY[i],CY[i+1],k):.7,cy=mix(cy0,.42,z),ox=wide?-w*mix(.19,.12,z):0;if(cy+ox!==cyy){cyy=cy+ox;cam.setViewOffset(w,h,ox,wide?-h*.03*(1-z):-(ih*cy-h/2),w,h)}R.render(S,cam);ui.place(i,f,z,it)}
 /*__HOOK__*/
 /* ---- нуқтаҳои зинда, корт, овоз ---- */
-const TX={tg:{sun:'Рӯз ё шаб',snd:'Овоз',close:'Пӯшидан',listen:'Шунидан',hint:'Ба ашёҳо ламс кунед, китобро гардонед',down:['Барои идома ба поён варақ занед','Ба поён: Омӯзиш дар амал','Ба поён: Онлайн аз хона','Ба поён: Омодагӣ ба мактаб','Ба поён: Сабти ном','Ба поён: Курсҳо ва гурӯҳҳо'],
+const TX={tg:{sun:'Рӯз ё шаб',snd:'Овоз',close:'Пӯшидан',listen:'Шунидан',hint:'Ба ашёҳо ламс кунед, китобро гардонед',down:['Барои идома ба поён варақ занед','Ба поён: Омӯзиш дар амал','Ба поён: Онлайн аз хона','Ба поён: IELTS','Ба поён: Омодагӣ ба мактаб','Ба поён: Сабти ном','Ба поён: Курсҳо ва гурӯҳҳо'],
  ob:['Бейсик','Пакети онлайн. Дар он ҳаст:','Интихоби Бейсик',['Дарсҳои видеоӣ','Гурӯҳи Telegram','Назорати куратор']],os:['Стандарт','Пакети онлайни серталаб. Дар он ҳаст:','Интихоби Стандарт',['Дарсҳои мустақим','REAL METHOD','Китобҳо ва супоришҳо']],op:['Премиум','Пакети онлайн. Дар он ҳаст:','Интихоби Премиум',['Омӯзиши инфиродӣ','1–2 нафар дар гурӯҳ','4 дарс дар як ҳафта']],
  oh:['Аз хона хонед','Дар ноҳияи дурдаст зиндагӣ мекунед? Маркази омӯзишӣ акнун дар хонаи шумост.','Интихоби онлайн'],og:['Кафолати натиҷа','Агар пас аз хатми курс бо забони англисӣ озодона суҳбат карда натавонед, маблағатон баргардонида мешавад.','Интихоби онлайн'],
  a0:['Дарсҳои зинда','Омӯзиш бо видеозанг: савол, ҷавоб ва суҳбати мустақим бо омӯзгор.','Интихоби онлайн'],a1:['REAL METHOD','Методи махсуси Нурафзо, ки ба амалия ва гуфтугӯ равона шудааст.','Интихоби онлайн'],a2:['Telegram Control','Машқҳо, супоришҳо, луғат ва назорати мунтазам дар Telegram.','Интихоби онлайн'],a3:['Гурӯҳҳои хурд','Танҳо 8–10 донишҷӯ дар як гурӯҳ.','Интихоби онлайн'],a4:['Китобҳои махсус','Essential Book for Speaking, Essential Words ва аудиокитобҳо.','Интихоби онлайн'],a5:['Омӯзгорони хориҷӣ','Аз сатҳи Elementary имконияти омӯзиш бо омӯзгорони хориҷӣ ҳаст.','Интихоби онлайн'],a6:['Назорати омӯзиш','Иштирок, вазифаҳо ва пешрафти донишҷӯро пайгирӣ мекунем.','Интихоби онлайн'],a7:['Сертификат ва кафолат','Баъд аз ҳар зина сертификат медиҳем. Агар озодона суҳбат карда натавонед, маблағ баргардонида мешавад.','Интихоби онлайн'],prev:'Пеш',next:'Оянда',
  school:['Маркази мо','Барои кӯдакон, наврасон ва калонсолон. Ду филиал дар Душанбе: 92 мкр ва 112 мкр.','Сабти ном'],en:['Hello!','«Салом!» ба забони англисӣ.','Интихоби англисӣ'],ru:['Привет!','«Салом!» ба забони русӣ. Дарс 3 рӯз дар ҳафта, дар марказ.','Интихоби русӣ'],de:['Hallo!','«Салом!» ба забони олмонӣ. Дарс 3 рӯз дар ҳафта, дар марказ.','Интихоби олмонӣ'],zh:['你好! Nǐ hǎo!','«Салом!» ба забони чинӣ. Дарс 3 рӯз дар ҳафта, дар марказ.','Интихоби чинӣ'],
  cup:['Мусобиқаҳо','Дар Нурафзо мусобиқаҳои забони англисӣ ва чинӣ баргузор мешаванд.','Сабти ном'],mic:['REAL METHOD','Бештар гап мезанем: омӯзиш ба амалия ва гуфтугӯ равона шудааст.','Сабти ном'],
  rocket:['Се, ду, як... рафтем!','Ракета боз бармегардад.','Интихоби омодагӣ ба мактаб'],train:['Ту-ту!','Дарсҳои кӯдакона: 5 рӯз дар ҳафта, ҳар дарс 2 соат.','Интихоби омодагӣ ба мактаб'],
+ li:['Listening','Қисми гӯш кардан: сабтро мешунавед ва ба саволҳо ҷавоб медиҳед.','Интихоби IELTS'],rd:['Reading','Қисми хондан: матнҳоро мехонед ва ба саволҳо ҷавоб медиҳед.','Интихоби IELTS'],wr:['Writing','Қисми навиштан: ду супориши хаттиро иҷро мекунед.','Интихоби IELTS'],spk:['Speaking','Қисми гуфтугӯ: бо имтиҳонгиранда рӯ ба рӯ сӯҳбат мекунед.','Интихоби IELTS'],
  cap:['Табрик!','Роҳ то ин кулоҳ аз як паём оғоз мешавад.','Интихоби курс'],globe:['Дунё калон аст','Бо забони нав он наздиктар мешавад.','Интихоби курс']},
-ru:{sun:'День или ночь',snd:'Звук',close:'Закрыть',listen:'Послушать',hint:'Нажимайте на предметы, вращайте книгу',down:['Листайте вниз, чтобы продолжить','Вниз: Обучение на практике','Вниз: Онлайн из дома','Вниз: Подготовка к школе','Вниз: Запись','Вниз: Курсы и группы'],
+ru:{sun:'День или ночь',snd:'Звук',close:'Закрыть',listen:'Послушать',hint:'Нажимайте на предметы, вращайте книгу',down:['Листайте вниз, чтобы продолжить','Вниз: Обучение на практике','Вниз: Онлайн из дома','Вниз: IELTS','Вниз: Подготовка к школе','Вниз: Запись','Вниз: Курсы и группы'],
  ob:['Бейсик','Онлайн-пакет. В него входит:','Выбрать Бейсик',['Видеоуроки','Группа в Telegram','Контроль куратора']],os:['Стандарт','Самый популярный онлайн-пакет. В него входит:','Выбрать Стандарт',['Живые уроки','REAL METHOD','Книги и задания']],op:['Премиум','Онлайн-пакет. В него входит:','Выбрать Премиум',['Индивидуальное обучение','1–2 человека в группе','4 урока в неделю']],
  oh:['Учитесь из дома','Живёте в отдалённом районе? Теперь учебный центр у вас дома.','Выбрать онлайн'],og:['Гарантия результата','Если после окончания курса вы не сможете свободно говорить по-английски, вам вернут деньги.','Выбрать онлайн'],
  a0:['Живые уроки','Занятия по видеосвязи: вопросы, ответы и прямое общение с преподавателем.','Выбрать онлайн'],a1:['REAL METHOD','Собственный метод «Нурафзо» с упором на практику и разговор.','Выбрать онлайн'],a2:['Telegram Control','Упражнения, задания, слова и регулярный контроль в Telegram.','Выбрать онлайн'],a3:['Небольшие группы','Всего 8–10 учеников в группе.','Выбрать онлайн'],a4:['Специальные книги','Essential Book for Speaking, Essential Words и аудиокниги.','Выбрать онлайн'],a5:['Иностранные преподаватели','С уровня Elementary можно учиться с иностранными преподавателями.','Выбрать онлайн'],a6:['Контроль учёбы','Следим за посещением, заданиями и прогрессом ученика.','Выбрать онлайн'],a7:['Сертификат и гарантия','Выдаём сертификат после каждой ступени. Если не сможете свободно говорить, деньги вернут.','Выбрать онлайн'],prev:'Назад',next:'Дальше',
  school:['Наш центр','Для детей, подростков и взрослых. Два филиала в Душанбе: 92 мкр и 112 мкр.','Записаться'],en:['Hello!','«Привет!» по-английски.','Выбрать английский'],ru:['Привет!','По-таджикски это «Салом!». Занятия 3 дня в неделю, в центре.','Выбрать русский'],de:['Hallo!','«Привет!» по-немецки. Занятия 3 дня в неделю, в центре.','Выбрать немецкий'],zh:['你好! Nǐ hǎo!','«Привет!» по-китайски. Занятия 3 дня в неделю, в центре.','Выбрать китайский'],
  cup:['Соревнования','В Нурафзо проходят соревнования по английскому и китайскому.','Записаться'],mic:['REAL METHOD','Больше говорим: упор на практику и живой разговор.','Записаться'],
  rocket:['Три, два, один... поехали!','Ракета обязательно вернётся.','Выбрать подготовку к школе'],train:['Ту-ту!','Детские занятия: 5 дней в неделю, каждое по 2 часа.','Выбрать подготовку к школе'],
+ li:['Listening','Аудирование: слушаете запись и отвечаете на вопросы.','Выбрать IELTS'],rd:['Reading','Чтение: читаете тексты и отвечаете на вопросы.','Выбрать IELTS'],wr:['Writing','Письмо: выполняете два письменных задания.','Выбрать IELTS'],spk:['Speaking','Разговор: беседуете с экзаменатором лицом к лицу.','Выбрать IELTS'],
  cap:['Поздравляем!','Путь к этой шапочке начинается с одного сообщения.','Выбрать курс'],globe:['Мир большой','С новым языком он становится ближе.','Выбрать курс']}};
 const HS=[[{k:'sun',at:[-1.02,2.12,-1.6]},{k:'school',at:[1.1,1.72,.25],p:[1.05,.72,0],d:.5,az:-.1,el:.22}],
 [{k:'en',at:[-1.95,1.5,-.65],p:[-1.72,1.3,-.6],d:.52,az:.12,say:['Hello!','en-GB'],c:0},{k:'ru',at:[-.62,1.35,-.8],p:[-.35,1.35,-.8],d:.52,az:.05,say:['Привет!','ru-RU'],c:1},{k:'de',at:[.68,1.18,-.8],p:[.88,1.1,-.8],d:.5,az:-.05,say:['Hallo!','de-DE'],c:2},{k:'zh',at:[1.98,1.0,-.55],p:[2.12,1.15,-.6],d:.52,az:-.12,say:['你好！','zh-CN'],c:3}],
@@ -671,6 +679,7 @@ const HS=[[{k:'sun',at:[-1.02,2.12,-1.6]},{k:'school',at:[1.1,1.72,.25],p:[1.05,
 [{k:'ob',w:2,at:[-1.72,.75,.45],p:[-1.7,.72,.3],d:.5,az:.1,el:.2},{k:'os',w:1,at:[0,.85,.6],p:[0,.68,.5],d:.5,el:.2,b:[0,1.5,.5]},{k:'op',w:0,at:[1.72,.75,.45],p:[1.7,.72,.3],d:.5,az:-.1,el:.2,b:[1.7,1.4,.3]},
  {k:'a0',n:0,at:[.25,1.25,-1.4],p:[0,.95,-1.4],d:.48,el:.5},{k:'a1',n:1,p:[-.3,1.02,-1.4],d:.36,az:.05,el:.52},{k:'a2',n:2,at:[-1.3,1.05,.32],p:[-1.32,.95,.3],d:.36,az:.1,el:.18},{k:'a3',n:3,p:[.08,.82,.45],d:.36,el:.14},{k:'a4',n:4,at:[-.87,.25,1.6],p:[-.87,.24,1.5],d:.34,az:.05,el:.26},{k:'a5',n:5,at:[0,2.0,-1.5],p:[0,1.92,-1.5],d:.42,el:.08},{k:'a6',n:6,p:[-.5,.46,.7],d:.32,az:.22,el:.18},{k:'a7',n:7,at:[2.05,1.1,-1.05],p:[2.0,1.0,-1.05],d:.42,az:-.18,el:.14,b:[2,1.5,-1]},
  {k:'og',at:[.87,.3,1.6],p:[.87,.28,1.5],d:.34,el:.2},{k:'oh',at:[-2.1,.75,-.95],p:[-2.05,.72,-1],d:.44,az:.16,el:.18}],
+[{k:'li',at:[-1.98,.95,.3],p:[-1.95,.62,.25],d:.48,az:.12,el:.2,c:4},{k:'rd',at:[-.68,.75,.75],p:[-.68,.55,.75],d:.48,az:.05,el:.24,c:4},{k:'wr',at:[.68,1.0,.75],p:[.7,.62,.75],d:.48,az:-.05,el:.2,c:4},{k:'spk',at:[1.98,1.0,.3],p:[1.95,.68,.25],d:.5,az:-.12,el:.2,c:4}],
 [{k:'rocket',at:[.05,1.3,-.25],p:[.05,1.45,-.55],d:.72,el:.16,c:5},{k:'train',at:[.62,.78,1.05],p:[0,.5,.9],d:.6,el:.3,c:5}],
 [{k:'cap',at:[0,1.62,.15],p:[0,1.55,-.2],d:.66,el:.2,b:[0,2,.2]},{k:'globe',at:[-1.92,.72,-.15],p:[-1.75,.62,-.4],d:.42,az:.2}]];
 const $=i=>document.getElementById(i),lg=()=>TX[root.lang]||TX.tg;
